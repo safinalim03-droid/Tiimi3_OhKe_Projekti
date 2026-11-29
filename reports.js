@@ -4,13 +4,21 @@
 //Done tilassa
 //Tieto palautetaan sitä kutsuneelle taholle
 function showReportByStatus(allTasks) {
-    let allTasks = []
-
-    for (let i = 0; i < tasks.length; i++) {
-        allTasks.push(tasks[i]);
+     let notStartedCount = 0;
+    let inProgressCount = 0;
+    let doneCount = 0;
+    for(let i = 0; i < allTasks.length; i++){
+        if(allTasks[i].status === "Not started") {
+            notStartedCount++;
+        } else if(allTasks[i].status === "In progress") {
+            inProgressCount++;
+        } else if(allTasks[i].status === "Done") {
+            doneCount++;
+        }
     }
-
-    document.getElementById("reportArea").innerHTML
+    return {
+        notStarted: notStartedCount,
+        inProgress: inProgressCount,
+        done: doneCount
+    };
 }
-
-//make an empty list of the tasks   
