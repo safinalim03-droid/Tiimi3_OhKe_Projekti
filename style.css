@@ -1,5 +1,6 @@
-body {
-        font-family: Arial, sans-serif;
+      body {
+        font-family: "Segoe UI", Arial, sans-serif;
+        color: #263445;
         max-width: 1000px;
         margin: 0 auto;
         padding: 20px;
@@ -8,11 +9,24 @@ body {
 
       h1,
       h2 {
-        color: #333;
+        color: #233c5c;
       }
 
+      input[type="button"] {
+        background-color: #4567b1;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        padding: 10px 15px;
+        cursor: pointer;
+      }
+
+      input[type="button"]:hover {
+        background-color: #6583d6;
+    }   
+
       section {
-        background: white;
+        background: #21455024;
         padding: 15px;
         margin-bottom: 20px;
         border-radius: 8px;

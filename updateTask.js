@@ -5,10 +5,11 @@ function updateTask() {
     let newStatus = document.getElementById("newStatus").value;
 
     if (tasks.some(t => t.name === taskName)) {
-        let task = tasks.find(t => t.name === taskName);
-        task.status = newStatus;
+    let task = tasks.find(t => t.name === taskName);
+
+    task.status = newStatus;
+    task.updated = new Date();
     }
 
-    document.getElementById("reportArea").innerHTML = taskName + " - " + newStatus;
-
+    refreshList();
 }

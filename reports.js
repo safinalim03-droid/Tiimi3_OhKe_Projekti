@@ -1,24 +1,44 @@
-//Funktio koostaa tiedon, kuinka moni tehtävistä on
+
+ //Funktio koostaa tiedon, kuinka moni tehtävistä on
 //Not started
 //In progress ja
 //Done tilassa
 //Tieto palautetaan sitä kutsuneelle taholle
-function showReportByStatus(allTasks) {
-     let notStartedCount = 0;
-    let inProgressCount = 0;
-    let doneCount = 0;
-    for(let i = 0; i < allTasks.length; i++){
-        if(allTasks[i].status === "Not started") {
-            notStartedCount++;
-        } else if(allTasks[i].status === "In progress") {
-            inProgressCount++;
-        } else if(allTasks[i].status === "Done") {
-            doneCount++;
+
+function showSummary() {
+    
+    let notStarted = 0;
+    let inProgress = 0;
+    let done = 0;
+
+    for (let i = 0; i < tasks.length; i++) {
+
+        if (tasks[i].status == "Not Started") {
+            notStarted++;
+        }
+        else if (tasks[i].status == "In Progress") {
+            inProgress++;
+        }
+        else if (tasks[i].status == "Done") {
+            done++;
         }
     }
-    return {
-        notStarted: notStartedCount,
-        inProgress: inProgressCount,
-        done: doneCount
-    };
+
+    let notStartedPercent = notStarted / tasks.length * 100;
+    let donePercent = done / tasks.length * 100;
+
+    let message = "Mukavasti menee";
+
+    if (notStartedPercent > 50) {
+        message = "Sinulla on liikaa tekemättömiä tehtäviä";
+    }
+    else if (donePercent > 80) {
+        message = "Olet ollut ahkera";
+    }
+
+    document.getElementById("reportArea").innerHTML =
+        "Not Started: " + notStarted + "<br>" +
+        "In Progress: " + inProgress + "<br>" +
+        "Done: " + done + "<br><br>" +
+        message;
 }

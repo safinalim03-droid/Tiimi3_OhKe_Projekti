@@ -15,11 +15,11 @@ function addTask() {
 
     //luodaan uusi tehtävä
     let task = {
-        name: taskName, //tallennetaan tehtävän nimi
-        created: new Date(), //tehtävän luontiajankohta
-        status: "Not Started" //oletustilaksi Not started
-
-    }
+    name: taskName,
+    created: new Date(),
+    status: "Not Started",
+    updated: null
+    };
 
     //tallennetaan uusi tehtävä taulukkoon
     tasks[tasks.length] = task;
